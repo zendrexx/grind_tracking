@@ -14,7 +14,7 @@ class _MainPageState extends State<MainPage> {
     final location = GoRouterState.of(context).uri.toString();
 
     if (location.startsWith('/history')) return 0;
-    if (location.startsWith('/dashboard')) return 2;
+    if (location.startsWith('/profile')) return 2;
     return 1;
   }
 
@@ -27,7 +27,7 @@ class _MainPageState extends State<MainPage> {
         context.go('/home');
         break;
       case 2:
-        context.go('/dashboard');
+        context.go('/profile');
         break;
     }
   }
@@ -37,6 +37,7 @@ class _MainPageState extends State<MainPage> {
     final currentIndex = _getIndex(context);
 
     return Scaffold(
+      backgroundColor: Color(0xff1A1A1A),
       body: widget.child,
       bottomNavigationBar: NavigationBar(
         selectedIndex: currentIndex,
@@ -44,10 +45,7 @@ class _MainPageState extends State<MainPage> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.history), label: 'History'),
           NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(
-            icon: Icon(Icons.dashboard),
-            label: 'Dashboard',
-          ),
+          NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
         ],
       ),
     );
