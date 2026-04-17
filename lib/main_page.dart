@@ -1,48 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-class MainPage extends StatefulWidget {
-  final Widget child;
-  const MainPage({super.key, required this.child});
-
-  @override
-  State<MainPage> createState() => _MainPageState();
-}
-
-class _MainPageState extends State<MainPage> {
-  int _getIndex(BuildContext context) {
-    final location = GoRouterState.of(context).uri.toString();
-
-    if (location.startsWith('/history')) return 0;
-    if (location.startsWith('/profile')) return 2;
-    return 1;
+class MainPage extends StatelessWidget {
+  final StatefulNavigationShell navigationShell;
+  const MainPage({super.key, required this.navigationShell});
+  void _onTap(int index) {
+    if (index == 0) navigationShell.goBranch(1); // History
+    if (index == 1) navigationShell.goBranch(0); // Home
+    if (index == 2) navigationShell.goBranch(2); // Profile
   }
 
-  void _onTap(int index, BuildContext context) {
-    switch (index) {
-      case 0:
-        context.go('/history');
-        break;
-      case 1:
-        context.go('/home');
-        break;
-      case 2:
-        context.go('/profile');
-        break;
-    }
+  int get selectedIndex {
+    if (navigationShell.currentIndex == 0) return 1; // Home → center
+    if (navigationShell.currentIndex == 1) return 0; // History → left
+    return 2; // Profile → right
   }
 
   @override
   Widget build(BuildContext context) {
-    final currentIndex = _getIndex(context);
-
     return Scaffold(
-      backgroundColor: Color(0xff1A1A1A),
-      body: widget.child,
+      backgroundColor: const Color(0xff0F0F0F),
+
+      body: navigationShell,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: currentIndex,
-        onDestinationSelected: (index) => _onTap(index, context),
-        destinations: const [
+        selectedIndex: selectedIndex,
+        onDestinationSelected: _onTap,
+        destinations: [
           NavigationDestination(icon: Icon(Icons.history), label: 'History'),
           NavigationDestination(icon: Icon(Icons.home), label: 'Home'),
           NavigationDestination(icon: Icon(Icons.person), label: 'Profile'),
